@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Chat — Smart Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>ประวัติ</h2>
+      <button id="newSessionBtn" title="เริ่มแชตใหม่">แชตใหม่</button>
+    </div>
+    <ul id="sessionList" class="session-list"></ul>
+  </aside>
+
+  <main class="chat">
+    <header class="topbar">
+      <h1>AI Chat</h1>
+      <div class="actions">
+        <button id="themeToggle">สลับโหมด</button>
+        <button id="clearBtn" title="ล้างบทสนทนาปัจจุบัน">ล้าง</button>
+        <button id="settingsBtn" title="ตั้งค่า API">ตั้งค่า</button>
+      </div>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="3" placeholder="พิมพ์คำถามที่นี่..."></textarea>
+      <button id="sendBtn" type="submit">ส่ง</button>
+    </form>
+  </main>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h3 id="settingsTitle">ตั้งค่า API</h3>
+      <label>
+        Base URL
+        <input id="apiBase" type="text" placeholder="https://api.openai.com" />
+      </label>
+      <label>
+        API Key
+        <input id="apiKey" type="password" placeholder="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" />
+      </label>
+      <label>
+        Model
+        <input id="modelName" type="text" placeholder="gpt-4o-mini" />
+      </label>
+      <div class="modal-actions">
+        <button id="saveSettingsBtn">บันทึก</button>
+        <button id="closeSettingsBtn">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="msgTemplate">
+    <div class="bubble">
+      <div class="meta"></div>
+      <div class="content"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
